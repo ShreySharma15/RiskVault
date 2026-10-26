@@ -1,6 +1,6 @@
 # RiskVault — Commercial Submission Intelligence
 
-> **AI-powered commercial submission consistency and risk data quality**
+> Historical concept brief. For implemented V1 behavior, setup, and verified results, see [README.md](README.md) and [verification report](reports/verification.md). AI/provider plans and prototype metrics below are not V1 runtime behavior.
 
 RiskVault is a competition-oriented InsurTech application concept for turning fragmented commercial insurance submissions into a structured, evidence-backed risk record. It helps reviewers see what information is present, where it came from, and where documents disagree or leave gaps.
 

@@ -1,0 +1,74 @@
+[
+  {
+    "submission_id": "RV-001",
+    "document_type": "commercial_property_application",
+    "relative_path": "data/synthetic/submissions/RV-001/01_commercial_property_application.pdf",
+    "sha256": "5a0bf9687ceb5ee26f35d9590a3dfde8517fc968df611e9320ed1351a8b090f5"
+  },
+  {
+    "submission_id": "RV-001",
+    "document_type": "statement_of_values",
+    "relative_path": "data/synthetic/submissions/RV-001/02_statement_of_values.xlsx",
+    "sha256": "d9ebfd1fd2a5bedaaf1e2d951edc65e7eefe3da916934deed3b5ff64093e8dec"
+  },
+  {
+    "submission_id": "RV-001",
+    "document_type": "loss_runs",
+    "relative_path": "data/synthetic/submissions/RV-001/03_loss_runs.pdf",
+    "sha256": "48c5f391069ad3055a1596b545ce2f345ddde4653696fe3daf820e1dbe59fbfc"
+  },
+  {
+    "submission_id": "RV-001",
+    "document_type": "property_inspection_report",
+    "relative_path": "data/synthetic/submissions/RV-001/04_property_inspection_report.pdf",
+    "sha256": "4a25112763ed0c2344dc559d16e0186387f0a976d87d1e29d79a92fb188e88e6"
+  },
+  {
+    "submission_id": "RV-002",
+    "document_type": "commercial_property_application",
+    "relative_path": "data/synthetic/submissions/RV-002/01_commercial_property_application.pdf",
+    "sha256": "4b1067d1a2f694ad115a088497df280cb58f96b9c8569f834fee6f745ab3f8b7"
+  },
+  {
+    "submission_id": "RV-002",
+    "document_type": "statement_of_values",
+    "relative_path": "data/synthetic/submissions/RV-002/02_statement_of_values.xlsx",
+    "sha256": "d9f29f60c3d65513bd10e516c7f1134391084df36a14b985ca903d95aa6170d1"
+  },
+  {
+    "submission_id": "RV-002",
+    "document_type": "loss_runs",
+    "relative_path": "data/synthetic/submissions/RV-002/03_loss_runs.pdf",
+    "sha256": "6afca22515c37c8f60a202b12ad73df41f41d98e4941490d56cb9c3c6795f98d"
+  },
+  {
+    "submission_id": "RV-002",
+    "document_type": "property_inspection_report",
+    "relative_path": "data/synthetic/submissions/RV-002/04_property_inspection_report.pdf",
+    "sha256": "a5044c55cb20363f0a5e85a966a5a3e7281d26562f5ca8e8fde4b44d572daf65"
+  },
+  {
+    "submission_id": "RV-003",
+    "document_type": "commercial_property_application",
+    "relative_path": "data/synthetic/submissions/RV-003/01_commercial_property_application.pdf",
+    "sha256": "21845bfa4699bc429d725e35de4f513067d7b8f96284f37ba59d23f45b7f769a"
+  },
+  {
+    "submission_id": "RV-003",
+    "document_type": "statement_of_values",
+    "relative_path": "data/synthetic/submissions/RV-003/02_statement_of_values.xlsx",
+    "sha256": "cdf5d015e801094149d83f80dac0c56c1d36016858cddf86f78789627eb7fb3d"
+  },
+  {
+    "submission_id": "RV-003",
+    "document_type": "loss_runs",
+    "relative_path": "data/synthetic/submissions/RV-003/03_loss_runs.pdf",
+    "sha256": "31d0c8f56668b3eef88eab8b4553a58d38c91102d476329f0f6415f56ffaf014"
+  },
+  {
+    "submission_id": "RV-003",
+    "document_type": "property_inspection_report",
+    "relative_path": "data/synthetic/submissions/RV-003/04_property_inspection_report.pdf",
+    "sha256": "7013a6b8118a6c35daf260a0bec312d76942279f50ba7d7b675b7a03faa506ff"
+  }
+]

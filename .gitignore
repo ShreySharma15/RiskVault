@@ -7,3 +7,8 @@ __pycache__/
 *.tsbuildinfo
 .env*
 !.env.example
+backend/storage/
+.pytest_cache/
+tmp/
+test-results/
+playwright-report/

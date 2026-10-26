@@ -1,0 +1,171 @@
+{
+  "dataset_version": "1.0",
+  "business_fields": [
+    "named_insured",
+    "requested_effective_date",
+    "requested_expiration_date",
+    "prior_losses_declared",
+    "loss_run_valuation_date",
+    "location_id",
+    "property_address",
+    "building_id",
+    "occupancy_type",
+    "year_built",
+    "building_value",
+    "contents_value",
+    "business_income_value",
+    "total_insured_value",
+    "valuation_basis",
+    "construction_type",
+    "building_area_sqft",
+    "number_of_stories",
+    "roof_update_year",
+    "sprinkler_status",
+    "fire_alarm_status",
+    "fire_protection_class",
+    "inspection_date",
+    "claim_number",
+    "date_of_loss",
+    "cause_of_loss",
+    "claim_status",
+    "paid_amount",
+    "outstanding_reserve",
+    "total_incurred"
+  ],
+  "evaluation_policy": "Exact seeded findings; additional unseeded findings require manual assessment. Missing in a specific document is different from globally missing.",
+  "submissions": [
+    {
+      "submission_id": "RV-001",
+      "scenario": "CONTROL",
+      "insured": "Aster Components Private Limited",
+      "expected_findings": [],
+      "expected_finding_count": 0,
+      "expected_consistent": true,
+      "expected_claim_count": 1,
+      "notes": "All figures in INR. Same property identity across the four documents. Inspection observations may be more recent; flag differences for review, do not auto-select a truth."
+    },
+    {
+      "submission_id": "RV-002",
+      "scenario": "CONFLICTS",
+      "insured": "Meridian Packaging Industries LLP",
+      "expected_findings": [
+        {
+          "type": "conflict",
+          "field": "building_value",
+          "reason": "Same building and replacement-cost basis, different values",
+          "sources": [
+            {
+              "document": "01_commercial_property_application.pdf",
+              "value": 45000000,
+              "source_hint": "Building replacement cost"
+            },
+            {
+              "document": "02_statement_of_values.xlsx",
+              "value": 51000000,
+              "sheet": "Locations",
+              "cell": "F2"
+            }
+          ]
+        },
+        {
+          "type": "conflict",
+          "field": "construction_type",
+          "reason": "Same building, differing construction descriptions",
+          "sources": [
+            {
+              "document": "01_commercial_property_application.pdf",
+              "value": "Masonry non-combustible",
+              "source_hint": "Construction type"
+            },
+            {
+              "document": "04_property_inspection_report.pdf",
+              "value": "Frame",
+              "source_hint": "Observed construction"
+            }
+          ]
+        },
+        {
+          "type": "conflict",
+          "field": "sprinkler_status",
+          "reason": "Same building, inconsistent sprinkler status",
+          "sources": [
+            {
+              "document": "01_commercial_property_application.pdf",
+              "value": "Yes",
+              "source_hint": "Automatic sprinklers"
+            },
+            {
+              "document": "04_property_inspection_report.pdf",
+              "value": "No",
+              "source_hint": "Automatic sprinklers observed"
+            }
+          ]
+        },
+        {
+          "type": "conflict",
+          "field": "prior_losses_declared",
+          "reason": "Applicant says no losses in past 5 years; loss run contains a claim within the period",
+          "sources": [
+            {
+              "document": "01_commercial_property_application.pdf",
+              "value": "No",
+              "source_hint": "Prior losses in past 5 years declared"
+            },
+            {
+              "document": "03_loss_runs.pdf",
+              "value": "CLM-2207",
+              "source_hint": "Claim number"
+            }
+          ]
+        }
+      ],
+      "expected_finding_count": 4,
+      "expected_consistent": false,
+      "expected_claim_count": 1,
+      "notes": "All figures in INR. Same property identity across the four documents. Inspection observations may be more recent; flag differences for review, do not auto-select a truth."
+    },
+    {
+      "submission_id": "RV-003",
+      "scenario": "MISSING_DUPLICATE",
+      "insured": "Cedar Logistics and Storage Private Limited",
+      "expected_findings": [
+        {
+          "type": "missing",
+          "field": "year_built",
+          "reason": "Year Built cell blank in SOV, despite year being present in other documents",
+          "sources": [
+            {
+              "document": "02_statement_of_values.xlsx",
+              "value": null,
+              "sheet": "Locations",
+              "cell": "E2"
+            }
+          ]
+        },
+        {
+          "type": "duplicate",
+          "field": "building_id",
+          "reason": "Repeated property row in SOV with same location/building IDs and all matching values",
+          "sources": [
+            {
+              "document": "02_statement_of_values.xlsx",
+              "value": "WH-01",
+              "sheet": "Locations",
+              "cell": "B2"
+            },
+            {
+              "document": "02_statement_of_values.xlsx",
+              "value": "WH-01",
+              "sheet": "Locations",
+              "cell": "B3"
+            }
+          ]
+        }
+      ],
+      "expected_finding_count": 2,
+      "expected_consistent": false,
+      "expected_claim_count": 0,
+      "notes": "All figures in INR. Same property identity across the four documents. Inspection observations may be more recent; flag differences for review, do not auto-select a truth."
+    }
+  ]
+}
