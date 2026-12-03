@@ -1,0 +1,112 @@
+{
+  "audit": {
+    "manifest_files": 12,
+    "gold_source_references": 11,
+    "discrepancies": [],
+    "notes": [
+      "RV-003 E2 and E3 are both blank. Gold groups source-level missingness as one finding; all observations are retained.",
+      "Yes for sprinklers establishes presence only, not full coverage.",
+      "No printed TIV/incurred formula occurs in the supplied documents; arithmetic checks are skipped.",
+      "Gold has no complete field-value reference set, so extraction accuracy is N/A."
+    ]
+  },
+  "matching_policy": "One-to-one exact finding type + canonical field + every expected source filename, value, XLSX sheet/cell or PDF label hint. Extra sources allowed. Missing repeated rows grouped by document/property/field. Additional findings count as FP pending manual assessment.",
+  "submissions": [
+    {
+      "submission": "RV-001",
+      "observations": 59,
+      "properties": 1,
+      "claims": 1,
+      "expected": 0,
+      "predicted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "valid_evidence": 59,
+      "reviews_verified": 0,
+      "completeness": {
+        "present": 58,
+        "required": 58,
+        "percent": 100.0,
+        "definition": "Normalized required source/record/field slots; duplicate rows grouped, N/A excluded. Not a risk score."
+      },
+      "arithmetic": {
+        "tiv_checked": 0,
+        "claims_checked": 0,
+        "note": "Arithmetic requires a printed definition; no formula is inferred."
+      }
+    },
+    {
+      "submission": "RV-002",
+      "observations": 59,
+      "properties": 1,
+      "claims": 1,
+      "expected": 4,
+      "predicted": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "valid_evidence": 59,
+      "reviews_verified": 4,
+      "completeness": {
+        "present": 58,
+        "required": 58,
+        "percent": 100.0,
+        "definition": "Normalized required source/record/field slots; duplicate rows grouped, N/A excluded. Not a risk score."
+      },
+      "arithmetic": {
+        "tiv_checked": 0,
+        "claims_checked": 0,
+        "note": "Arithmetic requires a printed definition; no formula is inferred."
+      }
+    },
+    {
+      "submission": "RV-003",
+      "observations": 68,
+      "properties": 1,
+      "claims": 0,
+      "expected": 2,
+      "predicted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "valid_evidence": 68,
+      "reviews_verified": 2,
+      "completeness": {
+        "present": 50,
+        "required": 51,
+        "percent": 98.0,
+        "definition": "Normalized required source/record/field slots; duplicate rows grouped, N/A excluded. Not a risk score."
+      },
+      "arithmetic": {
+        "tiv_checked": 0,
+        "claims_checked": 0,
+        "note": "Arithmetic requires a printed definition; no formula is inferred."
+      }
+    }
+  ],
+  "metrics": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "evidence_valid": 186,
+    "evidence_total": 186,
+    "field_extraction_exact_accuracy": "N/A: no full field-value gold",
+    "field_extraction_normalized_accuracy": "N/A: no full field-value gold"
+  },
+  "limitations": [
+    "Three simplified synthetic submissions only; not an out-of-template benchmark.",
+    "Policy/carrier identity is absent in loss runs. Package-insured and reporting-period context support a review finding, not a coverage determination.",
+    "Attached SOV is evaluated in proposed submission policy context unless an explicit different period is present.",
+    "No OCR, formula evaluation, authentication, encryption at rest, or durable external job worker."
+  ]
+}

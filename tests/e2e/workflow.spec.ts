@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import path from 'node:path';
 
 const fixtures=path.resolve('RiskVault_Synthetic_Dataset/data/synthetic/submissions');
+const artifacts=process.env.E2E_ARTIFACT_DIR||'reports';
 const sources=[['Application PDF','01_commercial_property_application.pdf'],['Statement of values XLSX','02_statement_of_values.xlsx'],['Loss runs PDF','03_loss_runs.pdf'],['Inspection PDF','04_property_inspection_report.pdf']];
 const cases=[{id:'RV-001',insured:'Aster Components Private Limited',observations:59,findings:0},{id:'RV-002',insured:'Meridian Packaging Industries LLP',observations:59,findings:4},{id:'RV-003',insured:'Cedar Logistics and Storage Private Limited',observations:68,findings:2}];
 
@@ -48,7 +49,7 @@ for(const scenario of cases){
     await page.getByRole('tab',{name:'Timeline',exact:true}).click();
     await expect(page.getByText(new RegExp(`Processing ready: ${scenario.observations} observations`))).toBeVisible();
     await page.evaluate(()=>window.scrollTo(0,0));
-    await page.screenshot({path:`reports/browser-${scenario.id}.png`,fullPage:true});
+    await page.screenshot({path:`${artifacts}/browser-${scenario.id}.png`,fullPage:true});
     await page.reload();
     await page.getByRole('button',{name:'Open workspace',exact:true}).click();
     await page.getByRole('button',{name:new RegExp(scenario.insured)}).first().click();
@@ -63,6 +64,6 @@ test('mobile intake remains usable',async({page})=>{
   await page.getByRole('button',{name:'Analyze a submission',exact:true}).click();
   await page.getByRole('button',{name:'New submission',exact:true}).click();
   await expect(page.getByLabel('Application PDF',{exact:true})).toBeVisible();
-  await page.screenshot({path:'reports/browser-mobile.png',fullPage:true});
+  await page.screenshot({path:`${artifacts}/browser-mobile.png`,fullPage:true});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });

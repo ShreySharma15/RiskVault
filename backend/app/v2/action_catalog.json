@@ -1,0 +1,18 @@
+{
+  "version": "2.0.0",
+  "objective_unit": "estimated active reviewer-minutes",
+  "assumptions": [
+    "Efforts are configurable illustrative assumptions, not measured durations, prices, waiting times or SLAs.",
+    "Coverage is an opportunity to acquire verification evidence, never guaranteed factual resolution.",
+    "Manual review covers triage only and is excluded unless explicitly enabled.",
+    "Requests record local intent only; no external communication is sent."
+  ],
+  "actions": [
+    {"key":"confirm_application_field","minutes":3,"description":"Obtain applicant confirmation of a low-complexity application declaration.","dependency_templates":[]},
+    {"key":"request_corrected_sov","minutes":8,"description":"Prepare and review a corrected schedule for the identified building and context.","dependency_templates":[]},
+    {"key":"request_updated_inspection","minutes":15,"description":"Prepare and review a current independent inspection for the identified building.","dependency_templates":[]},
+    {"key":"request_loss_run_clarification","minutes":10,"description":"Obtain clarification within established carrier, policy, claim and lookback context.","dependency_templates":[]},
+    {"key":"request_supporting_document","minutes":7,"description":"Obtain the explicitly specified credible evidence package for this field and entity.","dependency_templates":[]},
+    {"key":"manual_underwriter_review","minutes":12,"description":"Human triage of unresolved context; does not establish factual verification.","dependency_templates":[]}
+  ]
+}

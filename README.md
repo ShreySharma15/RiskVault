@@ -1,6 +1,34 @@
-# RiskVault V1
+# RiskVault V2
 
 Commercial-property document processing with a Next.js interface, FastAPI, and SQLite. Uploads produce source observations, normalized values, rule findings, evidence, and persistent review history. `SCHEMA.md` is the authoritative business contract.
+
+V2 adds verification planning and hypothetical correction previews. `V2_SPEC.md` governs this additive extension; the 30-field schema and V1 workflow remain intact.
+
+## V2 verification planning and what-if previews
+
+Open a processed submission's **Resolution Plan** tab. Select unresolved findings and enter a local reviewer label. Generate and reopen a plan to inspect recommended actions, candidate alternatives, eligibility reasons, linked evidence, dependencies, uncovered findings, and the audit history. Effort is **estimated active reviewer-minutes**, using illustrative assumptions rather than observed times, vendor prices, waiting times or SLAs. Coverage means an opportunity to acquire verification evidence; it does not resolve a finding.
+
+The versioned defaults live in `backend/app/v2/action_catalog.json`. Set `RISKVAULT_ACTION_CATALOG` to another compatible versioned local file to configure estimates or prerequisite templates. Dependencies require compatible verified scope. Per-action effort overrides require a reason and actor and are recorded with old/new effort. Exact branch-and-bound is used for up to 20 admissible actions and 30 targets; larger problems use deterministic greedy cost per newly covered finding, with no optimality guarantee. Ties use effort, action count, then stable action IDs. Unknown or insufficient context remains uncovered; manual triage is excluded unless explicitly enabled and is displayed separately from evidence coverage.
+
+Actions move through proposed → accepted → requested → completed, with cancellation available before completion. Requested records local intent only. Completing an action never changes actual findings. Cancelling a selected action, changing source/review state, or changing the catalog makes the plan stale; regenerate before acting further. Staleness is checked and persisted when plans are reopened, listed or acted on. The additive SQLite migration creates plan/event tables without replacing V1 snapshots or history.
+
+The **What-if correction simulator** accepts one or more source-observation overlays. Choose a canonical field and source slot, enter a proposed value and rationale, optionally add more slots, then simulate. The same V1 reconciliation engine runs against isolated effective-value copies. The panel compares before/after findings by stable semantic identity, distinguishes original/reviewed/hypothetical values, and supports discard. It never writes source documents, observations, stored findings, reviewer actions or plans. Explicit references are required to hypothetically replace existing reviewer corrections. Real corrections require the separate existing reviewer workflow and its Save review action. Unit/currency conversion and silent basis/period changes are rejected; unsupported or ambiguous V1 corrections are not accepted.
+
+V2 endpoints retain the `/api` convention: submission catalog, plan generation/listing, simulation, plan reopen, and action events are documented at `/docs`. API request/response models are in `backend/app/v2/models.py`.
+
+Run the additional checks:
+
+```powershell
+.venv\Scripts\python.exe -m pytest backend/tests -q --junitxml=reports/v2-backend-tests.xml
+.venv\Scripts\python.exe -m backend.tests.evaluate_v1_regression
+.venv\Scripts\python.exe -m backend.tests.verify_frontend_v2
+.venv\Scripts\python.exe -m backend.tests.evaluate_v2
+npm.cmd run test:e2e
+```
+
+`verify_frontend_v2` performs the typecheck and an isolated `.next-v2-test` production build targeting an API at port 8100; it saves actual command exits/logs. Normal development keeps `.next` and the default 3000/8000 ports. The verification run used an isolated production frontend/API on 3100/8100 and a separate SQLite directory; `E2E_FRONTEND_URL`, `E2E_API_URL`, `E2E_REPORT_PATH`, and `E2E_ARTIFACT_DIR` select these test locations. Default browser testing works against the ordinary local services. V1 baseline reports are preserved; the new V1 regression report is `reports/v1_regression_v2.json`.
+
+Independent definitions in `data/v2/scenarios.json` drive generated controlled PDF/XLSX observations plus solver graphs. This is a planning/simulation benchmark, not an extraction-accuracy benchmark. `reports/v2_evaluation.json` contains scenarios, expected/actual coverage edges, rationale, B0/B1/V2 comparisons, exclusions, exact-oracle gaps, semantic simulation checks and test receipts. See `reports/v2_verification.md` for the measured results and limitations.
 
 ## Local setup (Windows PowerShell)
 
@@ -33,7 +61,7 @@ The runtime Python dependency set is `backend/requirements.txt`; `requirements-d
 
 Choose **New submission**, then select one Application PDF, SOV XLSX, Loss Runs PDF, and Inspection PDF. The optional intake label is replaced with the application insured name after extraction. The UI polls real job state and displays document errors. Each file is limited to 25 MB; PDFs to 250 pages; SOVs to 10,000 data rows/100 columns and 100 MB expanded ZIP content.
 
-Use the files under `RiskVault_Synthetic_Dataset/data/synthetic/submissions/RV-001`, `RV-002`, or `RV-003` to exercise the supplied cases. Upload only the four source documents from one folder. Leave the golden files in the test dataset.
+Use the files under `RiskVault_Synthetic_Dataset/data/synthetic/submissions/RV-001`, `RV-002`, or `RV-003` to exercise the golden test cases. Upload only the four source documents from one folder. Leave the golden files in the test dataset. The additional RV-004 and RV-005 folders are exploratory source packages and are not part of the three-case golden evaluation. Their layouts and expected findings are not covered by the automated regression results.
 
 Open observations or finding sources to inspect real PDF pages/bounds or XLSX sheet/cell locators. PDF previews use the original file. XLSX sources download for opening in a spreadsheet application. Review actions record a reviewer name, timestamp, action, note, and optional typed correction. Corrections remain separate from original observations. **Request information** records a local follow-up; it does not send a message.
 

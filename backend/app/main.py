@@ -20,6 +20,7 @@ from . import store
 from .document_processing.extract import MAX_BYTES, extract_document, uid
 from .reconcile import reconcile
 from .schema import Action, Document, EvidenceRef, Finding, KEYS, Observation, Submission, normalize
+from .v2.routes import router as v2_router
 
 TYPES = {'APPLICATION', 'SOV', 'LOSS_RUN', 'INSPECTION'}
 logger = logging.getLogger(__name__)
@@ -41,6 +42,7 @@ async def lifespan(app):
 
 
 app = FastAPI(title='RiskVault Submission Intelligence API', version='1.0.0', lifespan=lifespan)
+app.include_router(v2_router)
 app.add_middleware(CORSMiddleware, allow_origins=os.getenv('FRONTEND_ORIGINS', 'http://localhost:3000').split(','),
                    allow_methods=['GET', 'POST'], allow_headers=['Content-Type'], allow_credentials=False)
 
