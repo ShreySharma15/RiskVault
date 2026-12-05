@@ -13,3 +13,16 @@ backend/storage/
 tmp/
 test-results/
 playwright-report/
+
+# Local diagnostic files and additional Python environments
+*.log
+.coverage
+htmlcov/
+venv/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+# Synthetic fixtures and maintained reports remain tracked.
