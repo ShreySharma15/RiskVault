@@ -1,4 +1,27 @@
-# RiskVault V2
+![RiskVault original project banner](docs/assets/banner.svg)
+
+# RiskVault
+
+A local document-review workbench that turns commercial-property source files into evidence-linked observations, deterministic findings and reviewable verification plans.
+
+![Python](docs/assets/badges/python.svg) ![FastAPI](docs/assets/badges/fastapi.svg) ![Next.js](docs/assets/badges/nextjs.svg) ![SQLite](docs/assets/badges/sqlite.svg)
+
+![RiskVault synthetic resolution plan and what-if simulator](reports/v2-browser/v2-plan-simulation.png)
+
+*Existing synthetic browser evidence; no real insured data. This is a local workbench with no authentication or encryption at rest.*
+
+## Why the implementation matters
+
+- Evidence locators connect PDF page bounds and workbook cells to normalized observations.
+- Deterministic reconciliation keeps source facts separate from reviewer corrections and unknown values.
+- Verification planning selects evidence-acquisition actions under explicit eligibility and dependency rules.
+- What-if overlays reuse reconciliation without modifying source observations or saved findings.
+
+![RiskVault source-based architecture](docs/assets/architecture.svg)
+
+*Diagram reflects the current source, not proposed production infrastructure.*
+
+## Detailed engineering guide
 
 Commercial-property document processing with a Next.js interface, FastAPI, and SQLite. Uploads produce source observations, normalized values, rule findings, evidence, and persistent review history. `SCHEMA.md` is the authoritative business contract.
 
@@ -98,3 +121,8 @@ The test-only evaluator first audits all 12 manifest hashes and all 11 golden so
 - This is a local review tool: no authentication, verified reviewer identity, encryption at rest, OCR, external worker, confidence model, or underwriting decision engine. Three simplified submissions do not establish accuracy on arbitrary documents. Full field extraction accuracy is N/A because field-value gold is not provided.
 
 Core code: `backend/app/schema.py`, `document_processing/extract.py`, `reconcile.py`, `store.py`, `main.py`, `src/lib/api.ts`, and `src/app/page.tsx`. Original UI styling and the landing illustration are retained; simulated operational records, scores, previews and analytics were removed. The former demo-load route returns HTTP 410; existing submission/field/conflict/missing/evidence route paths remain, with canonical V1 payloads.
+
+
+## Attribution and verification
+
+Application source, dependencies, existing assets and licensing are preserved. No new build, model training, dependency installation or provider/database test is claimed by this documentation refresh. [Technology icon notices](docs/assets/badges/THIRD_PARTY_NOTICES.md). No project software licence was added.
